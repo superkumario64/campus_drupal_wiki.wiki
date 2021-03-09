@@ -109,3 +109,55 @@ At the point where changes are made to the fork of the main custom upstream, the
 ```
 :map ,t :w\|:!rclone copy % 20201208:/code/%:h<cr>
 ```
+
+## Feature/Bugfix
+
+### How-To
+
+1. Ensure local codebase is in sync with remote pantheon site (if using remote dev)
+2. Checkout feature or bugfix branch (locally)
+3. Write code and commit concise descriptive message
+4. Create PR and resolve any issues that arise
+5. Merge into master
+6. All remote developers on the project will need to resync with master at some point
+7. Onto the next Feature/Bugfix
+8. Merge forked Repo into Master Repo
+
+### Example
+1. Remote Devs: Now that your local codebase is in sync with the code on the Pantheon server, we can begin to develop a Feature or Bugfix.
+    * If you are unsure if you are in sync. Delete your Pantheon site, pull down master locally: `git checkout master` then `git pull origin master`.
+    * Then redo the Remote setup starting with step 3
+2. To create a new feature: `git checkout -b feature/newfeature`. Or for a bugfix: `git checkout -b bugfix/fxndoesntwork`
+    * Use a unique descriptive name when creating your branch
+3. Write code and test on pantheon server or locally
+    * Write code and test on pantheon server or locally… and on and on etc...
+    * Once the code is ready add the files and commit them to the repo
+      * `git add .` then `git commit -m "good commit msg"`
+4. Create a PR and resolve any issues that arise
+    * Finally push the changes to the remote branch: `git push`
+    * Navigate to your forked github repository in your web browser
+    * Click the “Pull requests” tab:
+    * ![Pull request tab](https://user-images.githubusercontent.com/1696357/110534065-81426900-80d3-11eb-9bd1-5b6615ba2547.png)
+    * Click “New pull request” button:
+    * ![New Pull Request button](https://user-images.githubusercontent.com/1696357/110534279-b9e24280-80d3-11eb-8e6f-0c54a17f5906.png)
+    * Click the “compare” button, select your branch and click “Create pull request”:
+    * ![Compare: master button](https://user-images.githubusercontent.com/1696357/110534279-b9e24280-80d3-11eb-8e6f-0c54a17f5906.png)
+      * If the PR cannot be merged via the ui, locally run these commands
+        * `git checkout master` then `git pull origin master` then `git checkout {workingbranch}` then `git merge master`, resolve any merge conflicts, then `git push`
+        * Check that PR can now be merge via the UI
+    * Share the pull request with other developers working on that forked repository and begin to review the diff.
+    * Revolve any issues, once approved merge PR into master. (By clicking the button on the PR in the browser)
+    * Any developers working on that forked repo will eventually need to update their working branch.
+      * `git checkout master` then `git pull origin master` then `git checkout {workingbranch}` then `git merge master`
+        * Note: remote devs could get in a tricky sync situation here. But if we dont let branches get too stale, it won’t be bad.
+    * Onto the next story.
+5. Project is ready to deploy or merge into master custom upstream
+    * After all commits are in master, check to see if your forked repo is behind on commits, if so: `git pull https://github.com/ucsc/site-template-drupal.git master`.
+      * Resolve any merge conflicts and push to forked repo
+    * Create a new pantheon site from the forked custom upstream and test all the features etc.
+    * On a forked repo, when creating a PR you must select the base repo and branch as well as the head repo and branch:
+    * ![Comparing Changes](https://user-images.githubusercontent.com/1696357/110535419-1abe4a80-80d5-11eb-9e96-fb59e8e140b4.png)
+      * We would probably add a semantic version to this PR’s title
+    * Create the PR, resolve issues, merge into master custom upstream
+      * Tag master with semantic version (this might not be a developer task, but a task of someone who has access to the master custom upstream repo)
+    * Now any sites created from the master custom upstream can apply all the new commits.
