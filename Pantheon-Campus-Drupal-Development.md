@@ -97,3 +97,15 @@ At the point where changes are made to the fork of the main custom upstream, the
       * You can now write some code, on the first file you save of your coding session and it will ask for your pantheon password. Subsequent file saves will just automatically push to your remote dev server. You may need to re-enter your password if your session expires.
       * You may need to clear your Drupal cache but you should be able to see your changes on the pantheon site
 6. Happy Coding!
+
+### Remote w/ vim & rclone
+1. Install [https://rclone.org/](https://rclone.org/)
+2. Configure rclone sftp [remote](https://rclone.org/sftp/)
+    * `rclone config`
+    * Follow the interactive instructions to set up an “sftp” remote.
+    * It’s possible to leave the password blank and set rclone to use ssh-agent. Ensure that your public key is configured in your Pantheon account.
+3. Map a binding for copying the current buffer to the remote site. In the line below 20201208 is the name of my sftp remote. I am running vim from the root of the git repository, and that is important so that the paths match from local to remote. The :w\| is for saving the current buffer before calling the rclone copy command.
+
+```
+:map ,t :w\|:!rclone copy % 20201208:/code/%:h<cr>
+```
