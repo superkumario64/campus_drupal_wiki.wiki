@@ -27,4 +27,7 @@ At the point where changes are made to the fork of the main custom upstream, the
 ### Example
 
 1. Visit: [https://github.com/ucsc/site-template-drupal](https://github.com/ucsc/site-template-drupal)
-> * And click “Fork” button at top right
+  * And click “Fork” button at top right
+    * ![fork button location](https://user-images.githubusercontent.com/1696357/110528295-da5ace80-80cc-11eb-8798-9288a25ac4fb.png)
+  * Your forked repo should now be created.
+    * Note if more than one developer will be working on this project, grant them access by clicking “settings” on the forked repo and then “Manage Access” on the left. You can then Invite a collaborator.
