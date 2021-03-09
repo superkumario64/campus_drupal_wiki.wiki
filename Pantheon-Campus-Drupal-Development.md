@@ -27,16 +27,16 @@ At the point where changes are made to the fork of the main custom upstream, the
 ### Example
 
 1. Visit: [https://github.com/ucsc/site-template-drupal](https://github.com/ucsc/site-template-drupal)
-  * And click “Fork” button at top right
-    * ![fork button location](https://user-images.githubusercontent.com/1696357/110528295-da5ace80-80cc-11eb-8798-9288a25ac4fb.png)
-  * Your forked repo should now be created.
-    * Note if more than one developer will be working on this project, grant them access by clicking “settings” on the forked repo and then “Manage Access” on the left. You can then Invite a collaborator.
+    * And click “Fork” button at top right
+      * ![fork button location](https://user-images.githubusercontent.com/1696357/110528295-da5ace80-80cc-11eb-8798-9288a25ac4fb.png)
+    * Your forked repo should now be created.
+      * Note if more than one developer will be working on this project, grant them access by clicking “settings” on the forked repo and then “Manage Access” on the left. You can then Invite a collaborator.
 2. We can create a pantheon custom upstream
-  * Visit this URL: [https://dashboard.pantheon.io/organizations/52348843-8ac4-45dc-9600-effecd959de8#upstreams](https://dashboard.pantheon.io/organizations/52348843-8ac4-45dc-9600-effecd959de8#upstreams)
-  * And click “Add New Upstream” button on the right
-    * ![Add New Upstream Button Location](https://user-images.githubusercontent.com/1696357/110528565-2148c400-80cd-11eb-88ae-6e95f9c95f22.png)
+    * Visit this URL: [https://dashboard.pantheon.io/organizations/52348843-8ac4-45dc-9600-effecd959de8#upstreams](https://dashboard.pantheon.io/organizations/52348843-8ac4-45dc-9600-effecd959de8#upstreams)
+      * And click “Add New Upstream” button on the right
+      * ![Add New Upstream Button Location](https://user-images.githubusercontent.com/1696357/110528565-2148c400-80cd-11eb-88ae-6e95f9c95f22.png)
       * If you don’t see the “Add New Upstream” button, request a role change from pantheon admin.
-  * On the Next Page:
-  * ![Create a Custom Upstream form](https://user-images.githubusercontent.com/1696357/110528822-68cf5000-80cd-11eb-9b8d-4ef44abe5593.png)
-  * Fill in a unique Name, the url to the newly forked repo, select “Drupal 8 or Drupal 9” and a description if needed.
+    * On the Next Page:
+    * ![Create a Custom Upstream form](https://user-images.githubusercontent.com/1696357/110528822-68cf5000-80cd-11eb-9b8d-4ef44abe5593.png)
+    * Fill in a unique Name, the url to the newly forked repo, select “Drupal 8 or Drupal 9” and a description if needed.
 3. Your Custom Upstream is created. Developers can now clone the repo and get to work which will be described below.
