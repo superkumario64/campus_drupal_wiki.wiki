@@ -59,3 +59,41 @@ At the point where changes are made to the fork of the main custom upstream, the
     * Destroy Containers and Volumes: `docker-compose down -v --rmi all`
     * Rebuild Containers and Volumes: `./setup.sh`
 
+### Remote
+1. Install Visual Studio Code (VS Code): https://code.visualstudio.com/
+    * To allow the use of the "code" command from your command line, you need to add it to your PATH. In VS Code, this command will do that for you: `cmd + shift + p` then type “shell command”
+    * ![install shell command](https://user-images.githubusercontent.com/1696357/110530049-d465ed00-80ce-11eb-8012-fbe9bed350ba.png)
+    * Install plugin: [https://marketplace.visualstudio.com/items?itemName=liximomo.sftp](https://marketplace.visualstudio.com/items?itemName=liximomo.sftp)
+2. Clone the forked repo and open the root dir of the repo in VS Code
+    * `git clone {url_to_forked_repo}`
+    * `cd site-template-drupal/`
+    * `code .`
+3. In Pantheon Create a site from the forked Custom Upstream
+    * Navigate to the ITS org in Pantheon: [https://dashboard.pantheon.io/organizations/52348843-8ac4-45dc-9600-effecd959de8#sites/sites](https://dashboard.pantheon.io/organizations/52348843-8ac4-45dc-9600-effecd959de8#sites/sites)
+    * Click “Create Site”:
+    * ![Create New Site Button](https://user-images.githubusercontent.com/1696357/110530428-48a09080-80cf-11eb-827c-6ee0e187f4ff.png)
+    * Give the site a name, make sure the Organization is set to “Information & Technology Services” and the United States region is fine:
+    * ![Create Your Pantheon Site Form](https://user-images.githubusercontent.com/1696357/110530525-6b32a980-80cf-11eb-8304-9e2023a99059.png)
+    * Click “Continue” and select the upstream you created above. Your site will be created in a few minutes.
+    * Once on the Site Dashboard:
+    * ![SFTP connection information](https://user-images.githubusercontent.com/1696357/110530674-94533a00-80cf-11eb-9496-57cf52ea461a.png)
+      * Make sure the site is in SFTP mode and note the Host, Username and Port
+4. Add an SSH Key to Pantheon
+    * If you have not added your SSH keys to pantheon follow instructions here: [https://pantheon.io/docs/ssh-keys](https://pantheon.io/docs/ssh-keys)
+5. Back in VS Code
+    * Use the keyboard shortcut: `cmd + shift + p` or `ctrl + shift + p`
+    * ![SFTP: Config](https://user-images.githubusercontent.com/1696357/110531335-4854c500-80d0-11eb-9100-3a85e2747240.png)
+    * Then type `SFTP: Config`
+    * A file should open that looks like:
+    * ![sftp config file](https://user-images.githubusercontent.com/1696357/110531477-73d7af80-80d0-11eb-812a-f25c0ce83dd7.png)
+    * Using the values from the Pantheon Site Dashboard Set:
+      * Host
+      * Username
+      * Port
+    * Set the `remotePath` to `/code/`
+      * Note that if you want to open a specific part of the repo, you can change this to map to the part of the repo you want to edit specifically
+    * Save the file
+    * Your VS code is configured to push a file to your patheon site when you save the file.
+      * You can now write some code, on the first file you save of your coding session and it will ask for your pantheon password. Subsequent file saves will just automatically push to your remote dev server. You may need to re-enter your password if your session expires.
+      * You may need to clear your Drupal cache but you should be able to see your changes on the pantheon site
+6. Happy Coding!
