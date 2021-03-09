@@ -40,3 +40,22 @@ At the point where changes are made to the fork of the main custom upstream, the
     * ![Create a Custom Upstream form](https://user-images.githubusercontent.com/1696357/110528822-68cf5000-80cd-11eb-9b8d-4ef44abe5593.png)
     * Fill in a unique Name, the url to the newly forked repo, select “Drupal 8 or Drupal 9” and a description if needed.
 3. Your Custom Upstream is created. Developers can now clone the repo and get to work which will be described below.
+
+## Development Environment Setup
+
+### LocaL
+
+* TBD & Individual developers may already have their own local dev systems.
+* Potential Local Docker Environment 
+  * `git clone TBD`
+  * `cd site-template-drupal/`
+    * Intall Docker Desktop: [https://www.docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop)
+  * `./setup.sh`
+    * Visit “localhost” in your browser
+    * Visit “localhost/user” in your browser to login with your credentials.
+  * Note: following commands assume you are in root folder of the project:
+    * Stop Containers: `docker-compose stop`
+    * Start Containers: `docker-compose up -d`
+    * Destroy Containers and Volumes: `docker-compose down -v --rmi all`
+    * Rebuild Containers and Volumes: `./setup.sh`
+
