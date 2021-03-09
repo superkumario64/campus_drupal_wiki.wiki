@@ -23,3 +23,8 @@ At the point where changes are made to the fork of the main custom upstream, the
 1. Team Forked Repo is created & permissions to developers granted
 2. Create Custom Upstream from forked Repo
 3. Developers can now clone the upstream and either work locally or remotely
+
+### Example
+
+1. Visit: [https://github.com/ucsc/site-template-drupal](https://github.com/ucsc/site-template-drupal)
+> * And click “Fork” button at top right
